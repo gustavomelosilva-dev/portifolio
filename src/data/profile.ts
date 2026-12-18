@@ -10,6 +10,6 @@ export const PROFILE = {
   email: "gustavomelosilva.dev@gmail.com",
   links: {
     github: "https://github.com/gustavomelosilva-dev",
-    linkedin: "https://linkedin.com/in/gustavo-software-br/",
+    linkedin: "https://www.linkedin.com/in/gustavomelosilva-dev/",
   },
 } as const;
