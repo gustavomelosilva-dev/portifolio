@@ -1,97 +1,69 @@
-# DevPortfolio — Gustavo Melo Silva
+# ClientHub — CRM & Gestão de Clientes e Projetos
 
-> Portfólio profissional bilíngue (PT-BR / EN) desenvolvido com Next.js, TypeScript, Tailwind CSS e Framer Motion.  
-> Bilingual professional portfolio (PT-BR / EN) built with Next.js, TypeScript, Tailwind CSS, and Framer Motion.
+> **Portfólio de Gustavo Melo Silva** — Full Stack Developer  
+> [GitHub](https://github.com/gustavomelosilva-dev) • [LinkedIn](https://www.linkedin.com/in/gustavomelosilva-dev/) • [Portfolio](https://portifolio-six-kappa-92.vercel.app/)
 
 ---
 
 ## 🇧🇷 Português
 
-### Sobre o Projeto
-
-O **DevPortfolio** é o portfólio pessoal de **Gustavo Melo Silva**, posicionado como **Full Stack Developer**. A interface foi projetada com foco em estética dark moderna, tipografia limpa, microinterações fluidas e arquitetura modular para facilitar manutenção e evolução contínua.
+### Visão Geral
+**ClientHub** é uma aplicação web moderna de CRM e gestão de clientes e projetos, construída em **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Lucide Icons** e **Framer Motion**. O projeto segue uma estética dark mode nativa (`#0A0A0F` / `#12121A`) com acentos em Indigo (`#6366F1`) e Cyan (`#22D3EE`), tipografia **Inter** e **JetBrains Mono**, e foco em segurança (OWASP Top 10 / ASVS 5.0) e transparência (LGPD / Marco Civil).
 
 ### Funcionalidades
+- **Dashboard Executivo:** 4 métricas em tempo real (Total de Clientes, Clientes Ativos, Propostas em Negociação, Valor Total em Carteira).
+- **Gestão Completa de Clientes (CRUD):** Criação, edição, visualização detalhada e exclusão com confirmação rápida.
+- **Visualizações Alternáveis:**
+  - **Tabela/Lista** com ordenação por coluna e badges semânticas de status (`Lead`, `Proposta`, `Ativo`, `Pausado`).
+  - **Cards em Grid** com resumo executivo e ações rápidas.
+- **Busca e Filtros em Tempo Real:** Pesquisa por nome, empresa ou segmento e filtro por status.
+- **Bilíngue (`PT | EN`) e Moeda:** Alternância instantânea entre Português (`R$`) e Inglês (`$`).
+- **Persistência Segura & Seed:** Carregamento e salvamento no `localStorage` exclusivamente em `useEffect` com `try/catch` e validação de esquema, evitando erros de SSR/hydration. Inclui 6 clientes fictícios de exemplo e botões para restaurar/limpar demo.
 
-- **Alternância Bilíngue (`PT | EN`)**: Tradução instantânea de 100% da interface, iniciando em Português (BR).
-- **Design System Dark Nativo**: Paleta em `#0A0A0F` e `#12121A` com bordas sutis, glassmorphism e acentos em Indigo/Cyan (`#6366F1` / `#22D3EE`).
-- **Estrutura Modular de Projetos**: Dados centralizados em `src/data/projects.ts` para atualizar facilmente links de Demo, GitHub e imagens de preview.
-- **Animações Discretas**: Transições e *scroll reveals* com Framer Motion respeitando `prefers-reduced-motion`.
-- **100% Responsivo & SEO**: Adaptado para desktop, tablet e mobile, com metatags e Open Graph configurados.
-
-### Tecnologias Utilizadas
-
-- [Next.js (App Router)](https://nextjs.org/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Framer Motion](https://www.framer.com/motion/)
-- [Lucide Icons](https://lucide.dev/)
+### Segurança e Conformidade
+- Cabeçalhos HTTP de segurança configurados em `next.config.ts` (`Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options: DENY` e `Content-Security-Policy`) e `poweredByHeader: false`.
+- Sanitização de entradas de texto, validação estrita de URLs externas (`http:` / `https:`) e ausência de `dangerouslySetInnerHTML`.
+- Aviso transparente de LGPD / Marco Civil no rodapé informando que todos os dados são fictícios e armazenados apenas localmente no navegador.
+- Consulte [AUDIT_REPORT.md](./AUDIT_REPORT.md) para detalhes completos da auditoria de segurança.
 
 ### Como Rodar Localmente
-
 ```bash
-# 1. Clone o repositório
-git clone https://github.com/gustavomelosilva-dev/devportfolio.git
-cd devportfolio
-
-# 2. Instale as dependências
+# 1. Instalar dependências
 npm install
 
-# 3. Inicie o servidor de desenvolvimento
+# 2. Executar em desenvolvimento
 npm run dev
+
+# 3. Build de produção
+npm run build
+npm start
 ```
-
-Acesse `http://localhost:3000` no navegador.
-
-### Personalização Rápida
-
-- **E-mail e links sociais**: edite `src/data/profile.ts`.
-- **Projetos, links e imagens**: edite `src/data/projects.ts`.
-- **Stack e ferramentas**: edite `src/data/skills.ts`.
 
 ---
 
 ## 🇺🇸 English
 
-### About the Project
-
-**DevPortfolio** is the personal portfolio of **Gustavo Melo Silva**, positioned as a **Full Stack Developer**. The interface is designed with a modern dark aesthetic, clean typography, fluid microinteractions, and a modular codebase for easy maintenance.
+### Overview
+**ClientHub** is a modern CRM and client/project management web application built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Lucide Icons**, and **Framer Motion**. It features a native dark mode design (`#0A0A0F` / `#12121A`) with Indigo (`#6366F1`) and Cyan (`#22D3EE`) accents, **Inter** + **JetBrains Mono** typography, and security hardening aligned with OWASP Top 10 / ASVS 5.0.
 
 ### Features
+- **Executive Dashboard:** 4 real-time KPIs (Total Clients, Active Clients, Proposals in Pipeline, Total Portfolio Value).
+- **Full Client CRUD:** Create, edit, inspect details, and delete clients with confirmation modal.
+- **Switchable Views:**
+  - **Sortable Table/List** with semantic status badges (`Lead`, `Proposal`, `Active`, `Paused`).
+  - **Card Grid** with quick summary and direct actions.
+- **Real-Time Search & Filters:** Search by contact name, company, or segment, plus status filter pills.
+- **Bilingual (`PT | EN`) & Currency:** Instant toggle between Portuguese (`R$`) and English (`$`).
+- **Safe Local Persistence & Seed:** `localStorage` read/write strictly inside `useEffect` with `try/catch` and schema validation to prevent SSR/hydration mismatches. Includes 6 realistic fictional seed clients and demo restore/clear actions.
 
-- **Bilingual Toggle (`PT | EN`)**: Instant switching across 100% of visible UI text, defaulting to Brazilian Portuguese.
-- **Native Dark Design System**: `#0A0A0F` and `#12121A` surfaces with subtle borders, glassmorphism, and Indigo/Cyan accents (`#6366F1` / `#22D3EE`).
-- **Clean Project Data Layer**: Centralized in `src/data/projects.ts` so Demo URLs, GitHub repositories, and preview images can be updated in seconds.
-- **Subtle Animations**: Smooth transitions and scroll reveals powered by Framer Motion with `prefers-reduced-motion` support.
-- **Responsive & SEO Ready**: Built for desktop, tablet, and mobile with Open Graph and metadata configured.
-
-### Tech Stack
-
-- [Next.js (App Router)](https://nextjs.org/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Framer Motion](https://www.framer.com/motion/)
-- [Lucide Icons](https://lucide.dev/)
+### Security & Privacy
+- Security headers configured in `next.config.ts` (`Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options: DENY`, and `Content-Security-Policy`) with `poweredByHeader: false`.
+- Input sanitization, strict external URL protocol validation, and zero usage of `dangerouslySetInnerHTML`.
+- Transparent privacy notice in the footer clarifying that all records are fictional and stored strictly in the browser's `localStorage`.
+- See [AUDIT_REPORT.md](./AUDIT_REPORT.md) for the full security audit report.
 
 ### Running Locally
-
 ```bash
-# 1. Clone the repository
-git clone https://github.com/gustavomelosilva-dev/devportfolio.git
-cd devportfolio
-
-# 2. Install dependencies
 npm install
-
-# 3. Start the development server
 npm run dev
 ```
-
-Open `http://localhost:3000` in your browser.
-
----
-
-## Contato / Contact
-
-- **GitHub**: [github.com/gustavomelosilva-dev](https://github.com/gustavomelosilva-dev)
-- **LinkedIn**: [linkedin.com/in/gustavo-software-br](https://linkedin.com/in/gustavo-software-br/)

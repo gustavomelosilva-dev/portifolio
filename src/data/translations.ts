@@ -1,172 +1,316 @@
+import type { ClientStatus } from "@/types/client";
+
 export type Locale = "pt" | "en";
 
-export const TRANSLATIONS = {
+export const STATUS_LABELS: Record<Locale, Record<ClientStatus, string>> = {
   pt: {
-    nav: {
-      about: "Sobre",
-      projects: "Projetos",
-      stack: "Stack",
-      contact: "Contato",
-      menuOpen: "Abrir menu",
-      menuClose: "Fechar menu",
-      langAria: "Alternar idioma para Inglês",
+    Lead: "Lead",
+    Proposta: "Proposta",
+    Ativo: "Ativo",
+    Pausado: "Pausado",
+  },
+  en: {
+    Lead: "Lead",
+    Proposta: "Proposal",
+    Ativo: "Active",
+    Pausado: "Paused",
+  },
+};
+
+export interface Translations {
+  header: {
+    subtitle: string;
+    newClient: string;
+    restoreDemo: string;
+    clearAll: string;
+  };
+  metrics: {
+    totalClients: string;
+    totalClientsHint: string;
+    activeClients: string;
+    activeClientsHint: string;
+    inNegotiation: string;
+    inNegotiationHint: string;
+    portfolioValue: string;
+    portfolioValueHint: string;
+  };
+  controls: {
+    searchPlaceholder: string;
+    filterAll: string;
+    viewTable: string;
+    viewGrid: string;
+    sortBy: string;
+    showingCount: string;
+  };
+  table: {
+    clientCompany: string;
+    segment: string;
+    status: string;
+    contractValue: string;
+    nextContact: string;
+    actions: string;
+  };
+  actions: {
+    viewDetails: string;
+    edit: string;
+    delete: string;
+    close: string;
+    cancel: string;
+    save: string;
+    create: string;
+    confirmDelete: string;
+  };
+  empty: {
+    title: string;
+    description: string;
+    restoreButton: string;
+    addButton: string;
+  };
+  modal: {
+    createTitle: string;
+    editTitle: string;
+    detailsTitle: string;
+    deleteTitle: string;
+    deleteMessage: string;
+    fields: {
+      name: string;
+      company: string;
+      email: string;
+      phone: string;
+      segment: string;
+      status: string;
+      contractValue: string;
+      startDate: string;
+      nextContact: string;
+      notes: string;
+    };
+    placeholders: {
+      name: string;
+      company: string;
+      email: string;
+      phone: string;
+      segment: string;
+      notes: string;
+    };
+    validation: {
+      required: string;
+      invalidEmail: string;
+      invalidValue: string;
+    };
+    details: {
+      contactInfo: string;
+      timeline: string;
+      startDate: string;
+      nextContact: string;
+      contractValue: string;
+      notes: string;
+      noNotes: string;
+    };
+  };
+  footer: {
+    lgpdNotice: string;
+    rights: string;
+    authorRole: string;
+  };
+}
+
+export const translations: Record<Locale, Translations> = {
+  pt: {
+    header: {
+      subtitle: "CRM Executivo & Gestão de Projetos",
+      newClient: "+ Novo Cliente",
+      restoreDemo: "Restaurar Demo",
+      clearAll: "Limpar Dados",
     },
-    hero: {
-      status: "Disponível para oportunidades",
-      role: "Full Stack Developer",
-      headline: "Gustavo Melo Silva",
-      subheadline:
-        "Desenvolvedor Full Stack construindo aplicações web modernas, escaláveis e bem estruturadas.",
-      ctaProjects: "Ver Projetos",
-      ctaContact: "Entrar em Contato",
-      githubAria: "GitHub de Gustavo Melo Silva",
-      linkedinAria: "LinkedIn de Gustavo Melo Silva",
+    metrics: {
+      totalClients: "Total de Clientes",
+      totalClientsHint: "Base cadastrada",
+      activeClients: "Clientes Ativos",
+      activeClientsHint: "Contratos em execução",
+      inNegotiation: "Propostas em Negociação",
+      inNegotiationHint: "Leads e propostas abertas",
+      portfolioValue: "Valor Total em Carteira",
+      portfolioValueHint: "Receita contratada & pipeline",
     },
-    about: {
-      eyebrow: "Sobre mim",
-      title: "Construindo software com clareza técnica e foco em produto.",
-      paragraph1:
-        "Sou estudante de Análise e Desenvolvimento de Sistemas (ADS), com ensino médio concluído em 2026, focado em desenvolvimento web Full Stack. Busco unir código limpo, boas práticas de arquitetura e atenção real à experiência de quem usa a aplicação.",
-      paragraph2:
-        "Utilizo ferramentas modernas de inteligência artificial de forma estratégica no fluxo de desenvolvimento para acelerar entregas, validar hipóteses e manter clareza técnica e qualidade em cada camada do projeto.",
-      cards: [
-        {
-          label: "Formação",
-          value: "Análise e Desenvolvimento de Sistemas (ADS)",
-          detail: "Ensino médio concluído em 2026",
-        },
-        {
-          label: "Foco",
-          value: "Full Stack Web",
-          detail: "Frontend moderno, APIs REST e bancos relacionais",
-        },
-        {
-          label: "Idiomas",
-          value: "Português & Inglês",
-          detail: "Comunicação técnica e documentação bilíngue",
-        },
-      ],
+    controls: {
+      searchPlaceholder: "Buscar por nome, empresa ou segmento...",
+      filterAll: "Todos",
+      viewTable: "Tabela",
+      viewGrid: "Grid",
+      sortBy: "Ordenar",
+      showingCount: "exibidos",
     },
-    projects: {
-      eyebrow: "Projetos em Destaque",
-      title: "O que estou construindo",
-      subtitle:
-        "Projetos planejados e em desenvolvimento ativo para consolidar arquitetura Full Stack, modelagem de dados e interfaces refinadas.",
-      statusLabel: "Em desenvolvimento",
-      completedLabel: "Concluído",
-      previewLabel: "Preview em breve",
-      livePreviewLabel: "Aplicação online",
-      demoBtn: "Live Demo",
-      githubBtn: "GitHub",
-      soonTooltip: "Disponível em breve",
+    table: {
+      clientCompany: "Cliente / Empresa",
+      segment: "Segmento",
+      status: "Status",
+      contractValue: "Valor do Contrato",
+      nextContact: "Próximo Contato",
+      actions: "Ações",
     },
-    stack: {
-      eyebrow: "Stack & Ferramentas",
-      title: "Tecnologias do meu dia a dia",
-      subtitle:
-        "Conjunto de ferramentas voltado para desenvolvimento web moderno, APIs estruturadas e fluxo contínuo de entrega.",
+    actions: {
+      viewDetails: "Ver detalhes",
+      edit: "Editar",
+      delete: "Excluir",
+      close: "Fechar",
+      cancel: "Cancelar",
+      save: "Salvar Alterações",
+      create: "Cadastrar Cliente",
+      confirmDelete: "Sim, excluir",
     },
-    contact: {
-      eyebrow: "Contato",
-      title: "Vamos conversar sobre oportunidades e projetos.",
-      subtitle:
-        "Estou aberto a oportunidades de estágio, posições júnior e conexões com times de tecnologia. Fique à vontade para entrar em contato pelo LinkedIn, GitHub ou e-mail.",
-      linkedinCta: "Conectar no LinkedIn",
-      githubCta: "Explorar GitHub",
-      emailLabel: "E-mail profissional",
-      copyEmail: "Copiar e-mail",
-      copiedEmail: "E-mail copiado!",
-      sendEmail: "Enviar e-mail",
+    empty: {
+      title: "Nenhum cliente encontrado",
+      description:
+        "Ajuste os filtros de busca ou restaure os dados fictícios de demonstração.",
+      restoreButton: "Restaurar Demo",
+      addButton: "+ Novo Cliente",
+    },
+    modal: {
+      createTitle: "Novo Cliente",
+      editTitle: "Editar Cliente",
+      detailsTitle: "Detalhes do Cliente",
+      deleteTitle: "Confirmar exclusão",
+      deleteMessage:
+        "Tem certeza que deseja excluir este cliente? Esta ação remove o registro do armazenamento local.",
+      fields: {
+        name: "Nome do Contato *",
+        company: "Empresa *",
+        email: "E-mail",
+        phone: "Telefone",
+        segment: "Segmento *",
+        status: "Status *",
+        contractValue: "Valor do Contrato (R$)",
+        startDate: "Data de Início",
+        nextContact: "Próximo Contato",
+        notes: "Notas do Projeto",
+      },
+      placeholders: {
+        name: "Ex: Mariana Costa",
+        company: "Ex: NortePay Soluções",
+        email: "contato@empresa-exemplo.com.br",
+        phone: "(11) 99999-0000",
+        segment: "Ex: Fintech, SaaS B2B, E-commerce",
+        notes: "Escopo, entregáveis, próximos passos...",
+      },
+      validation: {
+        required: "Preencha os campos obrigatórios (Nome, Empresa e Segmento).",
+        invalidEmail: "Informe um endereço de e-mail válido.",
+        invalidValue: "O valor do contrato deve ser um número positivo.",
+      },
+      details: {
+        contactInfo: "Informações de Contato",
+        timeline: "Cronograma",
+        startDate: "Início",
+        nextContact: "Próximo Contato",
+        contractValue: "Valor do Contrato",
+        notes: "Notas e Escopo",
+        noNotes: "Nenhuma observação registrada para este cliente.",
+      },
     },
     footer: {
-      rights: "© 2026 Gustavo Melo Silva",
-      builtWith: "Desenvolvido com Next.js, TypeScript & Tailwind CSS",
-      privacyNotice:
-        "Aviso de Privacidade & Transparência (LGPD / Marco Civil): Este portfólio é um site estático de demonstração sem backend proprietário de autenticação, sem banco de dados e sem cookies de rastreamento. Links externos (GitHub, LinkedIn e e-mail) seguem as políticas de seus respectivos provedores.",
+      lgpdNotice:
+        "Aplicação de demonstração front-end (LGPD / Marco Civil): todos os registros exibidos são fictícios e armazenados exclusivamente no seu navegador (localStorage), sem envio a servidores externos.",
+      rights: "Desenvolvido por",
+      authorRole: "Full Stack Developer",
     },
   },
   en: {
-    nav: {
-      about: "About",
-      projects: "Projects",
-      stack: "Stack",
-      contact: "Contact",
-      menuOpen: "Open menu",
-      menuClose: "Close menu",
-      langAria: "Switch language to Portuguese",
+    header: {
+      subtitle: "Executive CRM & Project Management",
+      newClient: "+ New Client",
+      restoreDemo: "Restore Demo",
+      clearAll: "Clear Data",
     },
-    hero: {
-      status: "Open to opportunities",
-      role: "Full Stack Developer",
-      headline: "Gustavo Melo Silva",
-      subheadline:
-        "Full Stack Developer building modern, scalable, and well-structured web applications.",
-      ctaProjects: "View Projects",
-      ctaContact: "Get in Touch",
-      githubAria: "Gustavo Melo Silva's GitHub",
-      linkedinAria: "Gustavo Melo Silva's LinkedIn",
+    metrics: {
+      totalClients: "Total Clients",
+      totalClientsHint: "Registered accounts",
+      activeClients: "Active Clients",
+      activeClientsHint: "Ongoing contracts",
+      inNegotiation: "Proposals in Pipeline",
+      inNegotiationHint: "Leads & open proposals",
+      portfolioValue: "Total Portfolio Value",
+      portfolioValueHint: "Contracted & pipeline value",
     },
-    about: {
-      eyebrow: "About Me",
-      title: "Building software with technical clarity and product focus.",
-      paragraph1:
-        "I am a Systems Analysis and Development (ADS) student, having completed high school in 2026, focused on Full Stack web development. I strive to combine clean code, solid architectural practices, and genuine attention to user experience.",
-      paragraph2:
-        "I strategically integrate modern AI tools into my development workflow to accelerate delivery, validate solutions, and maintain high technical clarity and code quality across every layer of an application.",
-      cards: [
-        {
-          label: "Education",
-          value: "Systems Analysis & Development (ADS)",
-          detail: "High school completed in 2026",
-        },
-        {
-          label: "Focus",
-          value: "Full Stack Web",
-          detail: "Modern frontend, REST APIs, and relational databases",
-        },
-        {
-          label: "Languages",
-          value: "Portuguese & English",
-          detail: "Technical communication and bilingual documentation",
-        },
-      ],
+    controls: {
+      searchPlaceholder: "Search by name, company, or segment...",
+      filterAll: "All",
+      viewTable: "Table",
+      viewGrid: "Grid",
+      sortBy: "Sort",
+      showingCount: "shown",
     },
-    projects: {
-      eyebrow: "Featured Projects",
-      title: "What I am building",
-      subtitle:
-        "Planned projects currently in active development to sharpen Full Stack architecture, data modeling, and refined UI engineering.",
-      statusLabel: "In development",
-      completedLabel: "Live",
-      previewLabel: "Preview coming soon",
-      livePreviewLabel: "Live application",
-      demoBtn: "Live Demo",
-      githubBtn: "GitHub",
-      soonTooltip: "Coming soon",
+    table: {
+      clientCompany: "Client / Company",
+      segment: "Segment",
+      status: "Status",
+      contractValue: "Contract Value",
+      nextContact: "Next Contact",
+      actions: "Actions",
     },
-    stack: {
-      eyebrow: "Stack & Tools",
-      title: "Technologies I work with",
-      subtitle:
-        "A focused toolkit for modern web development, structured APIs, and reliable delivery workflows.",
+    actions: {
+      viewDetails: "View details",
+      edit: "Edit",
+      delete: "Delete",
+      close: "Close",
+      cancel: "Cancel",
+      save: "Save Changes",
+      create: "Create Client",
+      confirmDelete: "Yes, delete",
     },
-    contact: {
-      eyebrow: "Contact",
-      title: "Let's connect about opportunities and projects.",
-      subtitle:
-        "I am open to internships, junior developer roles, and connecting with engineering teams. Feel free to reach out via LinkedIn, GitHub, or email.",
-      linkedinCta: "Connect on LinkedIn",
-      githubCta: "Explore GitHub",
-      emailLabel: "Professional email",
-      copyEmail: "Copy email",
-      copiedEmail: "Email copied!",
-      sendEmail: "Send email",
+    empty: {
+      title: "No clients found",
+      description:
+        "Try adjusting your search filters or restore the fictional demo dataset.",
+      restoreButton: "Restore Demo",
+      addButton: "+ New Client",
+    },
+    modal: {
+      createTitle: "New Client",
+      editTitle: "Edit Client",
+      detailsTitle: "Client Details",
+      deleteTitle: "Confirm deletion",
+      deleteMessage:
+        "Are you sure you want to delete this client? This removes the record from local browser storage.",
+      fields: {
+        name: "Contact Name *",
+        company: "Company *",
+        email: "Email",
+        phone: "Phone",
+        segment: "Segment *",
+        status: "Status *",
+        contractValue: "Contract Value ($)",
+        startDate: "Start Date",
+        nextContact: "Next Contact",
+        notes: "Project Notes",
+      },
+      placeholders: {
+        name: "e.g. Mariana Costa",
+        company: "e.g. NortePay Solutions",
+        email: "contact@example-company.com",
+        phone: "+55 (11) 99999-0000",
+        segment: "e.g. Fintech, SaaS B2B, E-commerce",
+        notes: "Scope, deliverables, next steps...",
+      },
+      validation: {
+        required: "Please fill in required fields (Name, Company, and Segment).",
+        invalidEmail: "Please enter a valid email address.",
+        invalidValue: "Contract value must be a non-negative number.",
+      },
+      details: {
+        contactInfo: "Contact Information",
+        timeline: "Timeline",
+        startDate: "Start Date",
+        nextContact: "Next Contact",
+        contractValue: "Contract Value",
+        notes: "Notes & Scope",
+        noNotes: "No notes recorded for this client yet.",
+      },
     },
     footer: {
-      rights: "© 2026 Gustavo Melo Silva",
-      builtWith: "Built with Next.js, TypeScript & Tailwind CSS",
-      privacyNotice:
-        "Privacy & Transparency Notice (LGPD / Marco Civil): This portfolio is a static showcase site with no proprietary authentication backend, no database, and no tracking cookies. External links (GitHub, LinkedIn, and email) are governed by their respective providers' policies.",
+      lgpdNotice:
+        "Front-end portfolio demo (LGPD / Privacy): all displayed records are fictional and stored strictly in your browser (localStorage), with no transmission to external servers.",
+      rights: "Built by",
+      authorRole: "Full Stack Developer",
     },
   },
-} as const;
+};

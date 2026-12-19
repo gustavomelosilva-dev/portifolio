@@ -1,86 +1,77 @@
-# Relatório de Auditoria de Segurança e Conformidade — DevPortfolio
+# Relatório de Auditoria de Segurança e Conformidade — ClientHub
 
-- **Projeto**: `devportfolio` (Next.js App Router + TypeScript + Tailwind CSS + Framer Motion)
-- **Data da Auditoria**: 2026-12-19
-- **Escopo**: Revisão estática de código-fonte, configuração HTTP (`next.config.ts`), prevenção a XSS/Open Redirect, exposição de segredos e transparência jurídica (LGPD, Marco Civil da Internet, CDC e Direitos Autorais), alinhada a **OWASP Top 10 / ASVS 5.0**.
-
----
-
-## Resumo Executivo
-
-A aplicação atual é um site de portfólio estático/client-side sem banco de dados, sem backend próprio de autenticação e sem processamento de formulários em servidor. Nenhuma vulnerabilidade **CRÍTICA** foi identificada. Foram aplicadas correções de endurecimento (**ALTA**, **MÉDIA** e **BAIXA**) diretamente no código, restando pendências objetivas documentadas para antes da publicação em produção ou evolução futura.
+**Projeto:** ClientHub (CRM & Gestão de Clientes e Projetos)  
+**Autor:** Gustavo Melo Silva  
+**Referências:** OWASP Top 10 (2021), OWASP ASVS 5.0, LGPD (Lei nº 13.709/2018), Marco Civil da Internet (Lei nº 12.965/2014)  
+**Escopo:** Aplicação front-end Next.js (App Router) com persistência local (`localStorage`) para fins de portfólio.
 
 ---
 
-## Classificação dos Achados
+## 1. Resumo Executivo
+
+A aplicação **ClientHub** foi projetada e auditada com foco em defesa em profundidade na camada de apresentação, higiene de cabeçalhos HTTP, validação de dados persistidos no navegador e transparência quanto ao tratamento de dados (LGPD). Por tratar-se de uma demonstração front-end sem backend, não há tráfego de dados pessoais reais nem armazenamento em servidor.
+
+---
+
+## 2. Achados e Controles Implementados
 
 ### CRÍTICA
-Nenhum achado crítico identificado.
-- Não há credenciais, tokens, chaves privadas ou segredos hardcoded em `src/`.
-- Não há uso de `dangerouslySetInnerHTML`, `eval()`, `new Function()`, manipulação direta de `innerHTML` ou rotas de API vulneráveis.
-
----
+- **Nenhum achado crítico aberto.**
+  - Não há uso de `dangerouslySetInnerHTML`, `eval`, `new Function` ou manipulação direta de DOM não sanitizada (prevenção contra XSS armazenado e refletido).
+  - Não há segredos, chaves de API, tokens ou credenciais hardcoded no código-fonte ou expostos via `NEXT_PUBLIC_*`.
 
 ### ALTA
+- **[CORRIGIDO] Exposição de cabeçalhos de infraestrutura e risco de Clickjacking / MIME Sniffing**
+  - **Ação aplicada:** Em `next.config.ts`, definido `poweredByHeader: false` e adicionados os cabeçalhos em todas as rotas (`/(.*)`):
+    - `Strict-Transport-Security: max-age=31536000; includeSubDomains`
+    - `X-Content-Type-Options: nosniff`
+    - `X-Frame-Options: DENY`
+    - `Referrer-Policy: strict-origin-when-cross-origin`
+    - `Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=()`
+    - `Content-Security-Policy` restritiva (`object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`).
 
-#### [A-01] Ausência de cabeçalhos HTTP de segurança e exposição do header `X-Powered-By` — **CORRIGIDO**
-- **Proteção que faltava**: `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options` e `poweredByHeader: false`.
-- **Risco**: Sem esses cabeçalhos, o navegador fica mais exposto a *clickjacking*, *MIME-type sniffing*, vazamento de `Referer` completo, abuso de APIs sensíveis do dispositivo e identificação da tecnologia do servidor.
-- **Motivo**: O arquivo `next.config.ts` original continha apenas a configuração de `images`.
-- **Como foi resolvido**: Em `next.config.ts`, foi definido `poweredByHeader: false` e configurada a função `async headers()` para `/(.*)` com:
-  - `Strict-Transport-Security: max-age=31536000; includeSubDomains`
-  - `X-Content-Type-Options: nosniff`
-  - `Referrer-Policy: strict-origin-when-cross-origin`
-  - `Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=()`
-  - `X-Frame-Options: DENY`
-  - `Content-Security-Policy` compatível com Next.js App Router, fontes locais (`next/font/google`), Tailwind CSS e Framer Motion (`frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, além de `upgrade-insecure-requests` fora de desenvolvimento).
-
----
+- **[CORRIGIDO] Injeção de esquema inseguro em links externos (`javascript:`, `data:`)**
+  - **Ação aplicada:** Em `src/lib/security.ts`, a função `getSafeExternalUrl` valida explicitamente o protocolo (`https:` ou `http:`) via `new URL()` antes de renderizar links externos no rodapé, acompanhados de `rel="noopener noreferrer"`.
 
 ### MÉDIA
+- **[CORRIGIDO] Desserialização insegura e corrupção de estado no `localStorage`**
+  - **Ação aplicada:** Em `src/lib/storage.ts`, toda leitura de `localStorage` ocorre exclusivamente dentro de `useEffect` (evitando erros de SSR/hydration), protegida por `try/catch` e validada item a item por `validateAndSanitizeClient` (verificação de tipos, enum de `status`, números finitos não negativos, datas `YYYY-MM-DD` e remoção de caracteres de controle).
 
-#### [M-01] Ausência de validação explícita de protocolo em URLs de projetos e imagens — **CORRIGIDO**
-- **Proteção que faltava**: Sanitização de esquema (`https:` / `http:` e caminhos locais `/...`) ao renderizar links `demoUrl`, `githubUrl` e `image` em `ProjectsSection.tsx`.
-- **Risco**: Caso os dados de `src/data/projects.ts` sejam futuramente alimentados por CMS, API ou entrada externa, URLs com esquemas `javascript:` ou `data:` poderiam gerar XSS armazenado.
-- **Motivo**: A renderização anterior verificava apenas *truthiness* (`project.demoUrl ? ...`).
-- **Como foi resolvido**: Criado `src/lib/security.ts` com `getSafeExternalUrl` e `getSafeImageSrc`, aplicado em `src/components/ProjectsSection.tsx`.
-
-#### [M-02] Uso de `'unsafe-inline'` em `script-src` na CSP estática — **PENDENTE PARA EVOLUÇÃO**
-- **Proteção faltante**: CSP estrita baseada em *nonce* criptográfico por requisição (`'nonce-<random>'` + `'strict-dynamic'`), removendo `'unsafe-inline'` de `script-src`.
-- **Risco**: Em caso de futura introdução de superfícies de entrada dinâmica, `'unsafe-inline'` reduz a eficácia da CSP na contenção de XSS.
-- **Motivo**: Como `next.config.ts` aplica cabeçalhos estáticos sem `middleware.ts`, o Next.js App Router exige `'unsafe-inline'` para executar seus scripts de hidratação sem quebrar a página.
-- **Como resolver**: Implementar `src/middleware.ts` gerando um *nonce* único por requisição e injetando o header `Content-Security-Policy` dinamicamente, mantendo o build compatível com Next.js.
-- **Pré-requisito para publicar**: Opcional para o portfólio puramente estático atual; **obrigatório** antes de adicionar rotas autenticadas, formulários dinâmicos ou conteúdo gerado por usuário.
-
----
+- **[CORRIGIDO] Sanitização e limites de entrada em formulários**
+  - **Ação aplicada:** Em `src/components/ClientFormModal.tsx` e `src/lib/security.ts`, todas as entradas passam por `sanitizeTextInput` (remoção de caracteres de controle ASCII e limite de tamanho), além de validação de e-mail (`isValidEmail`) e valores numéricos não negativos.
 
 ### BAIXA
+- **[CORRIGIDO] Vazamento de arquivos de ambiente e artefatos de build no controle de versão**
+  - **Ação aplicada:** `.gitignore` configurado para ignorar `node_modules/`, `.next/`, `.env`, `.env*.local` e arquivos de debug.
 
-#### [B-01] Ausência de aviso transparente de privacidade e natureza demonstrativa (LGPD / Marco Civil) — **CORRIGIDO**
-- **Proteção que faltava**: Informação clara ao visitante sobre coleta de dados, cookies e escopo do site.
-- **Risco**: Falta de transparência perante a LGPD (Lei nº 13.709/2018) e o Marco Civil da Internet (Lei nº 12.965/2014) quanto ao tratamento (ou não tratamento) de dados pessoais e redirecionamento para terceiros.
-- **Motivo**: O rodapé original trazia apenas copyright e stack utilizada.
-- **Como foi resolvido**: Adicionado aviso bilíngue discreto e honesto em `src/data/translations.ts` e `src/components/Footer.tsx`, declarando que o site é estático de demonstração, sem backend proprietário de autenticação, sem banco de dados e sem cookies de rastreamento, e que links externos seguem as políticas de seus respectivos provedores.
+- **[CORRIGIDO] Possível inconsistência de hidratação (SSR vs. Client)**
+  - **Ação aplicada:** Estado inicial renderizado de forma determinística no servidor, com hidratação de clientes e idioma (`PT | EN`) executada apenas após montagem no cliente (`useEffect`).
 
-#### [B-02] E-mail placeholder e verificação de build/dependências não executada neste host — **PENDENTE PARA PUBLICAÇÃO**
-- **Proteção faltante**: Execução de `npm audit`, `npm run lint` e `npm run build`, além da substituição do e-mail `contato@gustavo.dev` em `src/data/profile.ts` pelo e-mail profissional definitivo.
-- **Risco**: Possibilidade de existir vulnerabilidade transitiva em pacotes do `package-lock.json` ou erro de compilação não detectado neste ambiente, além de contato direcionado a um endereço placeholder.
-- **Motivo**: O ambiente atual não possui `node` e `npm` disponíveis no `PATH` para executar auditoria de dependências e build.
-- **Como resolver**:
-  1. Atualizar `PROFILE.email` em `src/data/profile.ts` com o e-mail profissional real.
-  2. Executar `npm install`, `npm audit --omit=dev`, `npm run lint` e `npm run build` em ambiente com Node.js LTS.
-- **Pré-requisito para publicar**: **Obrigatório** antes de publicar o site em produção.
+### INFORMATIVA
+- **Conformidade LGPD e Marco Civil da Internet:**
+  - O rodapé da aplicação informa de forma clara e honesta que todos os registros exibidos são fictícios e armazenados exclusivamente no navegador do usuário (`localStorage`), sem envio a servidores externos ou coleta de telemetria.
+  - Os dados de exemplo (`src/data/seedClients.ts`) utilizam domínios e telefones fictícios (`*-exemplo.com.br`, `(xx) 99999-01xx`).
 
 ---
 
-### INFORMATIVA
+## 3. Requisitos para Uso Real em Produção
 
-#### [I-01] Conformidade de links externos e ativos
-- Todos os links com `target="_blank"` em `HeroSection.tsx`, `ProjectsSection.tsx` e `ContactSection.tsx` utilizam `rel="noopener noreferrer"` (mitigando *reverse tabnabbing*).
-- As fontes (`Inter` e `JetBrains Mono`) são carregadas via `next/font/google` e auto-hospedadas no build do Next.js, evitando chamadas externas em runtime.
-- Confirmada ausência total de referências a `"KALKIO"` ou `"MovEdu"` em todo o repositório.
-- Direitos autorais devidamente atribuídos no rodapé (`© 2026 Gustavo Melo Silva`).
+Caso o **ClientHub** evolua de uma demonstração de portfólio para um SaaS multi-tenant em produção com dados reais de clientes (PII), os seguintes controles serão obrigatórios antes do go-live:
 
-#### [I-02] Evolução futura (formulários, analytics ou backend)
-- **Proteção faltante (caso evolua)**: Política de privacidade completa, registro de consentimento (se houver cookies não essenciais), validação server-side (ex.: Zod), proteção CSRF/rate limiting e ajuste da diretiva `connect-src` na CSP.
-- **Pré-requisito para publicar**: Só se aplica caso o projeto deixe de ser um portfólio estático e passe a coletar dados ou integrar APIs de terceiros.
+1. **Autenticação e Gestão de Sessão (ASVS V2 / V3):**
+   - Hashing de senhas com **Argon2id** (parâmetros recomendados pela OWASP).
+   - **MFA (Autenticação Multifator)** obrigatório via TOTP ou WebAuthn/Passkeys.
+   - Cookies de sessão com flags `HttpOnly`, `Secure`, `SameSite=Lax` (ou `Strict`) e rotação de sessão no login.
+   - Rate limiting e bloqueio progressivo contra força bruta e credential stuffing.
+
+2. **Controle de Acesso e Isolamento Multi-Tenant (ASVS V4 / Broken Access Control):**
+   - Backend dedicado (ex.: API REST/GraphQL ou Server Actions autenticadas) com banco de dados relacional (ex.: PostgreSQL com **Row-Level Security — RLS**).
+   - Autorização verificada no servidor em 100% das rotas/operações, garantindo que cada usuário/organização acesse apenas seus próprios registros (`tenant_id` / `owner_id`).
+
+3. **Proteção de Dados e LGPD em Produção:**
+   - Criptografia em trânsito (TLS 1.3) e em repouso (AES-256 / KMS).
+   - Política de Privacidade, Termos de Uso, registro de consentimento, fluxo de exportação/exclusão de dados do titular (Art. 18 da LGPD) e trilha de auditoria imutável (logs de acesso e alteração sem exposição de PII sensível).
+
+4. **Endurecimento Adicional de CSP e Monitoramento:**
+   - Substituir `'unsafe-inline'` em `script-src` por **nonces criptográficos por requisição** via middleware Next.js.
+   - Monitoramento contínuo de dependências (`npm audit`, Dependabot/Snyk) e testes automatizados de segurança (SAST/DAST).

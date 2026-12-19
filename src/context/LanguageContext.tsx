@@ -1,30 +1,48 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { Locale, TRANSLATIONS } from "@/data/translations";
+import { translations, type Locale, type Translations } from "@/data/translations";
 
 interface LanguageContextValue {
   locale: Locale;
   setLocale: (locale: Locale) => void;
   toggleLocale: () => void;
-  t: (typeof TRANSLATIONS)[Locale];
+  t: Translations;
 }
 
-const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
+const LanguageContext = createContext<LanguageContextValue | undefined>(
+  undefined
+);
+
+const LOCALE_STORAGE_KEY = "clienthub_locale";
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("pt");
 
   useEffect(() => {
-    document.documentElement.lang = locale === "pt" ? "pt-BR" : "en";
-  }, [locale]);
+    try {
+      const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+      if (saved === "pt" || saved === "en") {
+        setLocaleState(saved);
+        document.documentElement.lang = saved === "pt" ? "pt-BR" : "en";
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
 
-  const setLocale = (nextLocale: Locale) => {
-    setLocaleState(nextLocale);
+  const setLocale = (next: Locale) => {
+    setLocaleState(next);
+    try {
+      window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
+      document.documentElement.lang = next === "pt" ? "pt-BR" : "en";
+    } catch {
+      // Ignore storage access errors
+    }
   };
 
   const toggleLocale = () => {
-    setLocaleState((prev) => (prev === "pt" ? "en" : "pt"));
+    setLocale(locale === "pt" ? "en" : "pt");
   };
 
   return (
@@ -33,7 +51,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         locale,
         setLocale,
         toggleLocale,
-        t: TRANSLATIONS[locale],
+        t: translations[locale],
       }}
     >
       {children}
@@ -41,7 +59,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function useLanguage() {
+export function useLanguage(): LanguageContextValue {
   const context = useContext(LanguageContext);
   if (!context) {
     throw new Error("useLanguage must be used within a LanguageProvider");

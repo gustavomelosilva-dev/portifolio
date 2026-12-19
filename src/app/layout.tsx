@@ -16,35 +16,39 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gustavo Melo Silva | Full Stack Developer — DevPortfolio",
+  title: "ClientHub — CRM & Gestão de Clientes e Projetos | Gustavo Melo Silva",
   description:
-    "Portfólio profissional de Gustavo Melo Silva, Desenvolvedor Full Stack construindo aplicações web modernas, escaláveis e bem estruturadas com Next.js, TypeScript e Node.js.",
+    "ClientHub é uma aplicação web moderna de CRM e gestão de clientes e projetos, desenvolvida por Gustavo Melo Silva com Next.js, TypeScript, Tailwind CSS e Framer Motion.",
   keywords: [
+    "ClientHub",
+    "CRM",
+    "Gestão de Clientes",
+    "Project Management",
     "Gustavo Melo Silva",
-    "Full Stack Developer",
-    "Desenvolvedor Full Stack",
     "Next.js",
     "TypeScript",
-    "React",
-    "Node.js",
     "Tailwind CSS",
-    "Portfólio",
   ],
-  authors: [{ name: "Gustavo Melo Silva", url: "https://github.com/gustavomelosilva-dev" }],
+  authors: [
+    {
+      name: "Gustavo Melo Silva",
+      url: "https://github.com/gustavomelosilva-dev",
+    },
+  ],
   openGraph: {
     type: "website",
     locale: "pt_BR",
     alternateLocale: ["en_US"],
-    title: "Gustavo Melo Silva | Full Stack Developer",
+    title: "ClientHub — CRM & Gestão de Clientes e Projetos",
     description:
-      "Desenvolvedor Full Stack construindo aplicações web modernas, escaláveis e bem estruturadas.",
-    siteName: "gustavo.dev — DevPortfolio",
+      "CRM executivo e gestão de carteira de clientes com pipeline de negociações, métricas em tempo real e persistência local segura.",
+    siteName: "ClientHub",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gustavo Melo Silva | Full Stack Developer",
+    title: "ClientHub — CRM & Gestão de Clientes e Projetos",
     description:
-      "Desenvolvedor Full Stack construindo aplicações web modernas, escaláveis e bem estruturadas.",
+      "CRM executivo e gestão de carteira de clientes desenvolvido por Gustavo Melo Silva.",
   },
 };
 

@@ -16,18 +16,38 @@ export function getSafeExternalUrl(url: string | null | undefined): string | nul
 }
 
 /**
- * Validates that a local image path starts with a single "/" (not "//")
- * or uses an explicit https: URL.
+ * Sanitizes plain-text user input by removing ASCII control characters
+ * (except newlines/tabs when multiline is allowed) and enforcing a max length.
  */
-export function getSafeImageSrc(src: string | null | undefined): string | null {
-  if (!src) return null;
-  if (src.startsWith("/") && !src.startsWith("//")) {
-    return src;
-  }
-  try {
-    const parsed = new URL(src);
-    return parsed.protocol === "https:" ? parsed.toString() : null;
-  } catch {
-    return null;
-  }
+export function sanitizeTextInput(
+  value: unknown,
+  maxLength = 200,
+  allowNewlines = false
+): string {
+  if (typeof value !== "string") return "";
+  const pattern = allowNewlines
+    ? /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g
+    : /[\u0000-\u001F\u007F]/g;
+  return value.replace(pattern, "").trim().slice(0, maxLength);
+}
+
+/**
+ * Validates a basic email address format without catastrophic regex backtracking.
+ */
+export function isValidEmail(email: string): boolean {
+  if (!email || email.length > 160) return false;
+  const parts = email.split("@");
+  if (parts.length !== 2) return false;
+  const [local, domain] = parts;
+  if (!local || !domain || local.length > 64) return false;
+  return domain.includes(".") && !domain.startsWith(".") && !domain.endsWith(".");
+}
+
+/**
+ * Validates an ISO-style YYYY-MM-DD date string.
+ */
+export function isValidDateString(dateStr: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+  const parsed = new Date(`${dateStr}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime());
 }
