@@ -5,6 +5,7 @@ import { ExternalLink, FolderKanban, Github, BarChart3, Users, Clock } from "luc
 import { useLanguage } from "@/context/LanguageContext";
 import { PROJECTS, Project } from "@/data/projects";
 import { MotionReveal } from "@/components/MotionReveal";
+import { getSafeExternalUrl, getSafeImageSrc } from "@/lib/security";
 
 const PROJECT_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   taskflow: FolderKanban,
@@ -16,15 +17,18 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { locale, t } = useLanguage();
   const Icon = PROJECT_ICONS[project.id] ?? FolderKanban;
   const isInDevelopment = project.status === "in-development";
+  const safeImage = getSafeImageSrc(project.image);
+  const safeDemoUrl = getSafeExternalUrl(project.demoUrl);
+  const safeGithubUrl = getSafeExternalUrl(project.githubUrl);
 
   return (
     <MotionReveal delay={0.08 + index * 0.08} className="h-full">
       <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-surface/80 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-accent-indigo/40 hover:shadow-xl hover:shadow-accent-indigo/5">
         {/* Visual preview / blueprint */}
         <div className="relative flex h-44 items-center justify-center overflow-hidden border-b border-white/[0.08] bg-[#0D0D14]">
-          {project.image ? (
+          {safeImage ? (
             <img
-              src={project.image}
+              src={safeImage}
               alt={project.title}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
@@ -79,9 +83,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
           {/* Action buttons */}
           <div className="mt-6 flex items-center gap-3 border-t border-white/[0.08] pt-5">
-            {project.demoUrl ? (
+            {safeDemoUrl ? (
               <a
-                href={project.demoUrl}
+                href={safeDemoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-accent-gradient px-4 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
@@ -101,9 +105,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               </button>
             )}
 
-            {project.githubUrl ? (
+            {safeGithubUrl ? (
               <a
-                href={project.githubUrl}
+                href={safeGithubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#0A0A0F]/80 px-4 py-2.5 text-xs font-semibold text-text-primary transition-colors hover:border-white/20 hover:bg-surface-hover"

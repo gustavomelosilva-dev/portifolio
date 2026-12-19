@@ -80,6 +80,8 @@ export const TRANSLATIONS = {
     footer: {
       rights: "© 2026 Gustavo Melo Silva",
       builtWith: "Desenvolvido com Next.js, TypeScript & Tailwind CSS",
+      privacyNotice:
+        "Aviso de Privacidade & Transparência (LGPD / Marco Civil): Este portfólio é um site estático de demonstração sem backend proprietário de autenticação, sem banco de dados e sem cookies de rastreamento. Links externos (GitHub, LinkedIn e e-mail) seguem as políticas de seus respectivos provedores.",
     },
   },
   en: {
@@ -161,6 +163,8 @@ export const TRANSLATIONS = {
     footer: {
       rights: "© 2026 Gustavo Melo Silva",
       builtWith: "Built with Next.js, TypeScript & Tailwind CSS",
+      privacyNotice:
+        "Privacy & Transparency Notice (LGPD / Marco Civil): This portfolio is a static showcase site with no proprietary authentication backend, no database, and no tracking cookies. External links (GitHub, LinkedIn, and email) are governed by their respective providers' policies.",
     },
   },
 } as const;
