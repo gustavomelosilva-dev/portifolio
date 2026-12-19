@@ -33,7 +33,7 @@ export const PROJECTS: Project[] = [
   {
     id: "taskflow",
     title: "TaskFlow",
-    status: "in-development",
+    status: "completed",
     category: {
       pt: "Produtividade & Fluxos",
       en: "Productivity & Workflows",
@@ -44,13 +44,13 @@ export const PROJECTS: Project[] = [
     },
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
     image: null,
-    demoUrl: null,
-    githubUrl: null,
+    demoUrl: "https://taskflow-psi-lac-24.vercel.app/",
+    githubUrl: "https://github.com/gustavomelosilva-dev/taskflow",
   },
   {
     id: "financetrack",
     title: "FinanceTrack",
-    status: "in-development",
+    status: "completed",
     category: {
       pt: "Finanças & Dados",
       en: "Finance & Analytics",
@@ -61,8 +61,8 @@ export const PROJECTS: Project[] = [
     },
     stack: ["React", "TypeScript", "Tailwind CSS", "APIs REST", "PostgreSQL"],
     image: null,
-    demoUrl: null,
-    githubUrl: null,
+    demoUrl: "https://financetrack-brown.vercel.app/",
+    githubUrl: "https://github.com/gustavomelosilva-dev/financetrack",
   },
   {
     id: "clienthub",

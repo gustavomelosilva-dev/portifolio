@@ -42,7 +42,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   <Icon className="h-6 w-6" />
                 </div>
                 <span className="font-mono text-[11px] uppercase tracking-widest text-text-secondary/80">
-                  {t.projects.previewLabel}
+                  {isInDevelopment
+                    ? t.projects.previewLabel
+                    : t.projects.livePreviewLabel}
                 </span>
               </div>
             </>
@@ -51,7 +53,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           {/* Status badge */}
           <div className="absolute left-4 top-4">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-[#0A0A0F]/85 px-3 py-1 font-mono text-[11px] font-medium text-text-primary backdrop-blur-md">
-              <Clock className="h-3 w-3 text-accent-cyan" />
+              {isInDevelopment ? (
+                <Clock className="h-3 w-3 text-accent-cyan" />
+              ) : (
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              )}
               {isInDevelopment ? t.projects.statusLabel : t.projects.completedLabel}
             </span>
           </div>
